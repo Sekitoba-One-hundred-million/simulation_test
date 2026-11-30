@@ -66,7 +66,7 @@ def data_load(model_data, simu_data, reverse_list, name, reverse):
 
 def main(test_years=lib.simu_years, show=True):
     recovery_rate = 0
-    BASE_KEY = "rate"
+    BASE_KEY = "rank"
     model_data = {}
     simu_data = {}
     revrse_list = []
@@ -75,7 +75,7 @@ def main(test_years=lib.simu_years, show=True):
     data_load(model_data, simu_data, revrse_list, "race_time", False)
     data_load(model_data, simu_data, revrse_list, "diff", False)
     data_load(model_data, simu_data, revrse_list, "rate", True)
-
+    print(simu_data[BASE_KEY])
     money = 3000
     bet_money = 30  # int( money / 200 )
     money_list = []
@@ -130,7 +130,8 @@ def main(test_years=lib.simu_years, show=True):
 
                 scores[kind] /= len(model_data[kind])
 
-            scores["time_index"] += simu_data["time_index"][race_id][horce_id]["answer"]["time_index"]
+            if "time_index" in scores:
+                scores["time_index"] += simu_data["time_index"][race_id][horce_id]["answer"]["time_index"]
 
             for key in scores.keys():
                 ex_value[key + "_score"] = scores[key]
@@ -145,8 +146,8 @@ def main(test_years=lib.simu_years, show=True):
             continue
 
         select_horce = lib.SelectHorce(horce_list, list(model_data.keys()), revrse_list, current_odds)
-        # get_money = select_horce.exacta(BASE_KEY)
-        get_money = select_horce.one(BASE_KEY)
+        get_money = select_horce.exacta(BASE_KEY)
+        # get_money = select_horce.one(BASE_KEY)
 
         if get_money == lib.escapeValue:
             continue
